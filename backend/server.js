@@ -3,6 +3,7 @@ const express = require('express');
 const cors = require('cors');
 
 const connectDB = require('./config/db');
+require('./listeners/reminderListener');
 const requestLogger = require('./middleware/requestLogger');
 const notFound = require('./middleware/notFound');
 const errorHandler = require('./middleware/errorHandler');
@@ -16,6 +17,7 @@ const app = express();
 app.use(
   cors({
     origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+    exposedHeaders: ['X-Cache'],
   })
 );
 app.use(express.json());
