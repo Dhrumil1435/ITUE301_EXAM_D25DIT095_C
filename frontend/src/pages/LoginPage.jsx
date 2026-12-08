@@ -1,53 +1,76 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { apiRequest } from '../api/client';
 import { useAuth } from '../context/AuthContext';
 
 export default function LoginPage() {
   const { token, role, user, login } = useAuth();
   const navigate = useNavigate();
 
+  const [mode, setMode] = useState('login');
+  const [name, setName] = useState('');
+  const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [selectedRole, setSelectedRole] = useState('patient');
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const [successMsg, setSuccessMsg] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
+    setSuccessMsg('');
+    setLoading(true);
 
-    if (!email.trim() || !password.trim()) {
-      setError('Please enter both email and password.');
-      return;
+    try {
+      if (mode === 'register') {
+        await apiRequest('/auth/register', {
+          method: 'POST',
+          body: {
+            name: name.trim(),
+            email: email.trim().toLowerCase(),
+            password,
+            phone: phone.trim(),
+          },
+        });
+        setSuccessMsg('Account created! Please sign in with your credentials.');
+        setMode('login');
+        setPassword('');
+        return;
+      }
+
+      const data = await apiRequest('/auth/login', {
+        method: 'POST',
+        body: {
+          email: email.trim().toLowerCase(),
+          password,
+        },
+      });
+
+      const loggedInUser = data.user || {
+        id: data.id,
+        email: email.trim().toLowerCase(),
+        role: data.role,
+      };
+      login(loggedInUser, data.token);
+      const nextRole = loggedInUser.role || data.role;
+      navigate(nextRole === 'doctor' ? '/doctor' : '/book');
+    } catch (err) {
+      setError(err.message || 'Authentication failed. Please try again.');
+    } finally {
+      setLoading(false);
     }
-
-    const demoUser = {
-      id: 'demo-user-1',
-      name: email.split('@')[0] || 'MediSlot User',
-      email: email.trim().toLowerCase(),
-      role: selectedRole,
-    };
-
-    login(demoUser, 'demo-jwt-token');
-    navigate(selectedRole === 'doctor' ? '/doctor' : '/book');
-  };
-
-  const handleQuickDemoLogin = (demoRole) => {
-    const demoUser =
-      demoRole === 'doctor'
-        ? { id: 'demo-doc-1', name: 'Dr. Aarav Mehta', email: 'doctor@medislot.in', role: 'doctor' }
-        : { id: 'demo-pat-1', name: 'Dhrumil Patient', email: 'patient@medislot.in', role: 'patient' };
-
-    login(demoUser, `demo-${demoRole}-token`);
-    navigate(demoRole === 'doctor' ? '/doctor' : '/book');
   };
 
   return (
     <section className="page page-narrow">
       <div className="card">
         <div className="card-header">
-          <h1>MediSlot Clinic Login</h1>
+          <h1>{mode === 'login' ? 'MediSlot Clinic Login' : 'Patient Registration'}</h1>
           <p className="muted">
-            Sign in to book appointments, track your visits, or manage consultations.
+            {mode === 'login'
+              ? 'Sign in to book appointments, track your visits, or manage consultations.'
+              : 'Create a MediSlot patient account to start booking clinic visits.'}
           </p>
         </div>
 
@@ -84,8 +107,66 @@ export default function LoginPage() {
           </div>
         ) : (
           <>
+            <div className="auth-tabs" role="tablist">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'login'}
+                className={`auth-tab ${mode === 'login' ? 'active' : ''}`}
+                onClick={() => {
+                  setMode('login');
+                  setError('');
+                  setSuccessMsg('');
+                }}
+              >
+                Sign In
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'register'}
+                className={`auth-tab ${mode === 'register' ? 'active' : ''}`}
+                onClick={() => {
+                  setMode('register');
+                  setError('');
+                  setSuccessMsg('');
+                }}
+              >
+                Register Patient
+              </button>
+            </div>
+
             <form onSubmit={handleSubmit} className="form-stack">
               {error && <div className="alert alert-error">{error}</div>}
+              {successMsg && <div className="alert alert-success">{successMsg}</div>}
+
+              {mode === 'register' && (
+                <>
+                  <div className="form-field">
+                    <label htmlFor="register-name">Full Name</label>
+                    <input
+                      id="register-name"
+                      type="text"
+                      placeholder="Aarav Shah"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      required
+                    />
+                  </div>
+                  <div className="form-field">
+                    <label htmlFor="register-phone">Phone (10 digits)</label>
+                    <input
+                      id="register-phone"
+                      type="tel"
+                      pattern="[0-9]{10}"
+                      placeholder="9876543210"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      required
+                    />
+                  </div>
+                </>
+              )}
 
               <div className="form-field">
                 <label htmlFor="login-email">Email</label>
@@ -111,43 +192,16 @@ export default function LoginPage() {
                 />
               </div>
 
-              <div className="form-field">
-                <label htmlFor="login-role">Preview Role (Task 1)</label>
-                <select
-                  id="login-role"
-                  value={selectedRole}
-                  onChange={(e) => setSelectedRole(e.target.value)}
-                >
-                  <option value="patient">Patient</option>
-                  <option value="doctor">Doctor</option>
-                </select>
-              </div>
-
-              <button type="submit" className="btn btn-primary btn-block">
-                Sign In
+              <button type="submit" className="btn btn-primary btn-block" disabled={loading}>
+                {loading
+                  ? mode === 'login'
+                    ? 'Signing in…'
+                    : 'Creating account…'
+                  : mode === 'login'
+                  ? 'Sign In'
+                  : 'Create Patient Account'}
               </button>
             </form>
-
-            <div className="demo-divider">
-              <span>Quick Demo Access (Task 1)</span>
-            </div>
-
-            <div className="button-row">
-              <button
-                type="button"
-                className="btn btn-outline"
-                onClick={() => handleQuickDemoLogin('patient')}
-              >
-                Continue as Patient
-              </button>
-              <button
-                type="button"
-                className="btn btn-outline"
-                onClick={() => handleQuickDemoLogin('doctor')}
-              >
-                Continue as Doctor
-              </button>
-            </div>
           </>
         )}
       </div>
