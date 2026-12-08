@@ -1,8 +1,7 @@
 const express = require('express');
 const bcrypt = require('bcrypt');
 const jwt = require('jsonwebtoken');
-const mongoose = require('mongoose');
-const { users } = require('../data/store');
+const User = require('../models/User');
 
 const router = express.Router();
 
@@ -21,45 +20,26 @@ router.post('/register', async (req, res, next) => {
   try {
     const { name, email, password, phone } = req.body || {};
 
-    if (!name || !email || !password || !phone) {
+    if (!password || typeof password !== 'string' || password.length < 6) {
       return res.status(400).json({
         success: false,
-        message: 'name, email, password, and phone are required.',
-      });
-    }
-
-    if (!/^\d{10}$/.test(String(phone).trim())) {
-      return res.status(400).json({
-        success: false,
-        message: 'Phone number must be a valid 10-digit number.',
-      });
-    }
-
-    const normalizedEmail = String(email).trim().toLowerCase();
-    const existing = users.find((u) => u.email === normalizedEmail);
-    if (existing) {
-      return res.status(409).json({
-        success: false,
-        message: 'An account with this email already exists.',
+        message: 'Password is required and must be at least 6 characters.',
       });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-    const newUser = {
-      _id: new mongoose.Types.ObjectId().toString(),
-      name: String(name).trim(),
-      email: normalizedEmail,
+    const user = await User.create({
+      name,
+      email,
       password: hashedPassword,
-      phone: String(phone).trim(),
-      role: 'patient', // Always enforce patient role regardless of client payload
-    };
-
-    users.push(newUser);
+      phone,
+      role: 'patient', // Ignore any role supplied by client
+    });
 
     return res.status(201).json({
       success: true,
       message: 'Patient registered successfully.',
-      user: sanitizeUser(newUser),
+      user: sanitizeUser(user),
     });
   } catch (err) {
     return next(err);
@@ -79,7 +59,7 @@ router.post('/login', async (req, res, next) => {
     }
 
     const normalizedEmail = String(email).trim().toLowerCase();
-    const user = users.find((u) => u.email === normalizedEmail);
+    const user = await User.findOne({ email: normalizedEmail }).select('+password');
 
     if (!user) {
       return res.status(401).json({
@@ -97,7 +77,7 @@ router.post('/login', async (req, res, next) => {
     }
 
     const token = jwt.sign(
-      { id: user._id, role: user.role },
+      { id: user._id.toString(), role: user.role },
       process.env.JWT_SECRET,
       { expiresIn: '1h' }
     );

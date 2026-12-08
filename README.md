@@ -12,12 +12,14 @@
 
 ## Running the Backend
 
-1. Copy `backend/.env.example` to `backend/.env` and set `PORT`, `MONGO_URI`, and `JWT_SECRET`.
-2. Install dependencies and start the server (`node server.js` or `npm start`):
+1. Ensure local MongoDB is running on port `27017` (or set a valid `MONGO_URI`).
+2. Copy `backend/.env.example` to `backend/.env` and set `PORT`, `MONGO_URI`, and `JWT_SECRET`.
+3. Install dependencies, seed initial doctors & doctor login account, and start the server (`node server.js` or `npm start`):
 
 ```bash
 cd backend
 npm install
+npm run seed
 npm start
 ```
 
@@ -44,6 +46,7 @@ npm run build
 - **Task 1:** React component architecture (`AppointmentCard`, `NavBar`, `ProtectedRoute`), client-side routing (`/`, `/book`, `/my-appointments`, `/doctor`), `AuthContext`, and derived payable fee calculation in `BookAppointmentPage`.
 - **Task 2:** API integration via `VITE_API_URL`, `MyAppointmentsPage` fetch + loading/error/401 handling + combined client-side status/visit-type filters + cancel mutation, `BookAppointmentPage` connected to `GET /api/v1/doctors` and `POST /api/v1/appointments`, and lazy-loaded `DoctorPanel` using `React.lazy` + `Suspense`.
 - **Task 3:** Express REST API under `/api/v1/` with 8 endpoints, JWT authentication (`1h` expiry), `bcrypt` password hashing, and custom middleware (`requestLogger`, `authGuard`, `authorize`, `validateAppointment`, `notFound`, `errorHandler`).
+- **Task 4:** MongoDB + Mongoose integration (`User`, `Doctor`, `Appointment` schemas with `{ timestamps: true }`, validation rules, and compound indexes on `Appointment`), `seed.js` script, server-side fee calculation, slot-clash & forward-only status transition enforcement, and Mongoose error mapping (`ValidationError` → 400, duplicate key `11000` → 409, `CastError` → 400).
 
 ## Task 2: Lazy Loading Bundle Size Comparison
 
