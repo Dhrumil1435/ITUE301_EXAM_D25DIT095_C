@@ -7,7 +7,18 @@
 
 ```text
 ├── frontend/          # React (Vite) client application
-└── backend/           # Express.js + MongoDB REST API (upcoming tasks)
+└── backend/           # Express.js + MongoDB REST API
+```
+
+## Running the Backend
+
+1. Copy `backend/.env.example` to `backend/.env` and set `PORT`, `MONGO_URI`, and `JWT_SECRET`.
+2. Install dependencies and start the server (`node server.js` or `npm start`):
+
+```bash
+cd backend
+npm install
+npm start
 ```
 
 ## Running the Frontend
@@ -32,6 +43,7 @@ npm run build
 
 - **Task 1:** React component architecture (`AppointmentCard`, `NavBar`, `ProtectedRoute`), client-side routing (`/`, `/book`, `/my-appointments`, `/doctor`), `AuthContext`, and derived payable fee calculation in `BookAppointmentPage`.
 - **Task 2:** API integration via `VITE_API_URL`, `MyAppointmentsPage` fetch + loading/error/401 handling + combined client-side status/visit-type filters + cancel mutation, `BookAppointmentPage` connected to `GET /api/v1/doctors` and `POST /api/v1/appointments`, and lazy-loaded `DoctorPanel` using `React.lazy` + `Suspense`.
+- **Task 3:** Express REST API under `/api/v1/` with 8 endpoints, JWT authentication (`1h` expiry), `bcrypt` password hashing, and custom middleware (`requestLogger`, `authGuard`, `authorize`, `validateAppointment`, `notFound`, `errorHandler`).
 
 ## Task 2: Lazy Loading Bundle Size Comparison
 
@@ -43,3 +55,9 @@ Measured with `npm run build` (`vite build`):
 | After lazy loading (`React.lazy` + `Suspense`) | `dist/assets/index-CCy27psU.js` — `275.72 kB` (`86.91 kB` gzip) | `dist/assets/DoctorPanel-Bt3AP_5d.js` — `0.77 kB` (`0.40 kB` gzip) |
 
 > **Note:** The Task 2 main bundle also includes the Task 2 API client, registration flow, and appointment filters; splitting `DoctorPanel` with `React.lazy` + `Suspense` moves the `/doctor` route code into its own on-demand chunk (`DoctorPanel-Bt3AP_5d.js`) so patients never download doctor tools unless they visit `/doctor`.
+
+## Task 3: Richardson Maturity Model
+
+**Level Reached: Level 2 (Resources + HTTP Verbs + HTTP Status Codes)**
+
+The MediSlot API exposes distinct resource URIs under `/api/v1/` (such as `/doctors` and `/appointments`) and uses semantic HTTP methods (`GET`, `POST`, `PATCH`) together with standard HTTP status codes (`200`, `201`, `400`, `401`, `403`, `404`, `409`, `500`). It does not reach Level 3 because responses do not embed HATEOAS hypermedia links describing available next state transitions.
