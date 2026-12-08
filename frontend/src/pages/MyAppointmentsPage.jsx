@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { apiRequest } from '../api/client';
 import AppointmentCard from '../components/AppointmentCard';
 import { useAuth } from '../context/AuthContext';
@@ -95,12 +95,17 @@ export default function MyAppointmentsPage() {
       (visitTypeFilter === 'All' || a.visitType === visitTypeFilter)
   );
 
+  const bookedCount = appointments.filter((a) => a.status === 'booked').length;
+  const videoCount = appointments.filter((a) => a.visitType === 'video').length;
+  const completedCount = appointments.filter((a) => a.status === 'completed').length;
+
   return (
     <section className="page">
       <div className="page-header">
         <div>
+          <span className="section-eyebrow">Patient Dashboard</span>
           <h1>My Appointments</h1>
-          <p className="muted">View and filter your MediSlot consultations.</p>
+          <p className="muted">View, filter, and manage your MediSlot consultations.</p>
         </div>
 
         <div className="filters-bar">
@@ -136,6 +141,27 @@ export default function MyAppointmentsPage() {
         </div>
       </div>
 
+      {!loading && !error && (
+        <div className="kpi-strip">
+          <div className="kpi-card">
+            <span>Total Bookings</span>
+            <strong>{appointments.length}</strong>
+          </div>
+          <div className="kpi-card">
+            <span>Upcoming Booked</span>
+            <strong>{bookedCount}</strong>
+          </div>
+          <div className="kpi-card">
+            <span>Video Consults</span>
+            <strong>{videoCount}</strong>
+          </div>
+          <div className="kpi-card">
+            <span>Completed Visits</span>
+            <strong>{completedCount}</strong>
+          </div>
+        </div>
+      )}
+
       {actionError && <div className="alert alert-error">{actionError}</div>}
 
       {loading ? (
@@ -147,6 +173,9 @@ export default function MyAppointmentsPage() {
       ) : filteredAppointments.length === 0 ? (
         <div className="card empty-state">
           <p>No appointments match the selected filters.</p>
+          <Link to="/book" className="btn btn-primary btn-sm">
+            Book a New Appointment
+          </Link>
         </div>
       ) : (
         <div className="appointments-grid">

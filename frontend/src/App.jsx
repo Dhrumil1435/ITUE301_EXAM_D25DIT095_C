@@ -47,6 +47,12 @@ export default function App() {
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </main>
+          <footer className="app-footer">
+            <div className="footer-inner">
+              <span>MediSlot Multi-Speciality Clinic · Smart Appointment &amp; Queue Platform</span>
+              <span>OPD Hours: 09:00 – 12:30 · Video &amp; In-Person Consultations</span>
+            </div>
+          </footer>
         </div>
       </BrowserRouter>
     </AuthProvider>

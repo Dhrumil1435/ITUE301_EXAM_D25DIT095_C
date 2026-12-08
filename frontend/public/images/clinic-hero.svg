@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" fill="none">
+  <defs>
+    <linearGradient id="bgSky" x1="0" y1="0" x2="640" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="55%" stop-color="#f0fdfa"/>
+      <stop offset="100%" stop-color="#eff6ff"/>
+    </linearGradient>
+    <linearGradient id="navyGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f4c81"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="420" rx="24" fill="url(#bgSky)"/>
+  <circle cx="560" cy="70" r="95" fill="#bae6fd" fill-opacity="0.45"/>
+  <circle cx="90" cy="360" r="110" fill="#99f6e4" fill-opacity="0.35"/>
+
+  <!-- Clinic architectural backdrop -->
+  <rect x="44" y="64" width="330" height="296" rx="20" fill="#ffffff" filter="url(#cardShadow)"/>
+  <rect x="44" y="64" width="330" height="58" rx="20" fill="url(#navyGrad)"/>
+  <rect x="44" y="102" width="330" height="20" fill="url(#navyGrad)"/>
+  <circle cx="76" cy="93" r="14" fill="#ffffff" fill-opacity="0.2"/>
+  <path d="M76 86V100M69 93H83" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+  <rect x="102" y="83" width="128" height="10" rx="5" fill="#ffffff" fill-opacity="0.95"/>
+  <rect x="102" y="99" width="84" height="7" rx="3.5" fill="#cbd5e1" fill-opacity="0.8"/>
+
+  <!-- Doctor figure -->
+  <circle cx="209" cy="182" r="34" fill="#fde68a"/>
+  <path d="M177 177C177 156 192 143 209 143C226 143 241 156 241 177C233 166 222 162 209 162C196 162 185 166 177 177Z" fill="#1e293b"/>
+  <circle cx="198" cy="182" r="2.8" fill="#0f172a"/>
+  <circle cx="220" cy="182" r="2.8" fill="#0f172a"/>
+  <path d="M202 194C206 198 212 198 216 194" stroke="#92400e" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Doctor white coat -->
+  <path d="M148 318C148 265 174 234 209 234C244 234 270 265 270 318H148Z" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M193 234L209 278L225 234" fill="#e0f2fe"/>
+  <path d="M209 238V318" stroke="#cbd5e1" stroke-width="2"/>
+  <!-- Stethoscope -->
+  <path d="M184 244C178 272 188 292 209 292C230 292 240 272 234 244" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="209" cy="296" r="8" fill="#0f4c81" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- Floating Appointment Slot Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="332" y="112" width="264" height="148" rx="18" fill="#ffffff"/>
+    <rect x="352" y="132" width="96" height="22" rx="11" fill="#dbeafe"/>
+    <text x="366" y="147" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#1d4ed8">SLOT CONFIRMED</text>
+    <rect x="466" y="132" width="110" height="22" rx="11" fill="#ccfbf1"/>
+    <text x="486" y="147" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f766e">09:30 AM</text>
+    <rect x="352" y="170" width="160" height="12" rx="6" fill="#0f172a" fill-opacity="0.85"/>
+    <rect x="352" y="190" width="120" height="9" rx="4.5" fill="#64748b" fill-opacity="0.45"/>
+    <rect x="352" y="216" width="66" height="24" rx="8" fill="#ede9fe"/>
+    <text x="368" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#6d28d9">VIDEO</text>
+    <rect x="428" y="216" width="148" height="24" rx="8" fill="#f1f5f9"/>
+    <text x="444" y="232" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#0f4c81">Payable: ₹640 (20% Off)</text>
+  </g>
+
+  <!-- Floating ECG / Vitals Card -->
+  <g filter="url(#cardShadow)">
+    <rect x="358" y="280" width="238" height="92" rx="16" fill="#0f172a"/>
+    <text x="378" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600" fill="#94a3b8">LIVE CLINIC QUEUE</text>
+    <circle cx="566" cy="302" r="5" fill="#22c55e"/>
+    <path d="M378 342H418L432 320L446 356L460 326L472 342H576" stroke="#2dd4bf" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Bottom status badge -->
+  <g filter="url(#cardShadow)">
+    <rect x="74" y="328" width="248" height="52" rx="14" fill="#ffffff"/>
+    <circle cx="104" cy="354" r="14" fill="#dcfce7"/>
+    <path d="M98 354L102 358L111 349" stroke="#15803d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="128" y="350" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0f172a">Zero Double-Booking</text>
+    <text x="128" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#64748b">Instant slot lock &amp; SMS reminder</text>
+  </g>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" fill="none">
+  <defs>
+    <linearGradient id="teamBg" x1="0" y1="0" x2="640" y2="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f4c81"/>
+      <stop offset="100%" stop-color="#0d9488"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="260" rx="20" fill="url(#teamBg)"/>
+  <circle cx="560" cy="40" r="120" fill="#ffffff" fill-opacity="0.08"/>
+  <circle cx="80" cy="230" r="95" fill="#ffffff" fill-opacity="0.08"/>
+
+  <!-- Doctor 1 -->
+  <g transform="translate(80, 44)">
+    <rect x="0" y="0" width="144" height="172" rx="16" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.25"/>
+    <circle cx="72" cy="58" r="24" fill="#fde68a"/>
+    <path d="M48 54C48 39 59 30 72 30C85 30 96 39 96 54C88 46 80 44 72 44C64 44 56 46 48 54Z" fill="#0f172a"/>
+    <path d="M32 146C32 110 48 92 72 92C96 92 112 110 112 146H32Z" fill="#ffffff"/>
+    <path d="M56 96C53 114 60 126 72 126C84 126 91 114 88 96" stroke="#0d9488" stroke-width="3" stroke-linecap="round"/>
+    <text x="72" y="163" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Cardiology</text>
+  </g>
+
+  <!-- Doctor 2 -->
+  <g transform="translate(248, 32)">
+    <rect x="0" y="0" width="144" height="196" rx="16" fill="#ffffff" fill-opacity="0.20" stroke="#ffffff" stroke-opacity="0.35"/>
+    <circle cx="72" cy="64" r="26" fill="#fed7aa"/>
+    <path d="M46 62C46 42 58 32 72 32C86 32 98 42 98 62C90 52 81 49 72 49C63 49 54 52 46 62Z" fill="#1e293b"/>
+    <path d="M28 164C28 122 46 102 72 102C98 102 116 122 116 164H28Z" fill="#ffffff"/>
+    <path d="M55 106C52 126 59 140 72 140C85 140 92 126 89 106" stroke="#0f4c81" stroke-width="3.2" stroke-linecap="round"/>
+    <text x="72" y="182" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#ffffff">Dermatology</text>
+  </g>
+
+  <!-- Doctor 3 -->
+  <g transform="translate(416, 44)">
+    <rect x="0" y="0" width="144" height="172" rx="16" fill="#ffffff" fill-opacity="0.14" stroke="#ffffff" stroke-opacity="0.25"/>
+    <circle cx="72" cy="58" r="24" fill="#fde68a"/>
+    <path d="M48 54C48 39 59 30 72 30C85 30 96 39 96 54C89 47 81 44 72 44C63 44 55 47 48 54Z" fill="#334155"/>
+    <path d="M32 146C32 110 48 92 72 92C96 92 112 110 112 146H32Z" fill="#ffffff"/>
+    <path d="M56 96C53 114 60 126 72 126C84 126 91 114 88 96" stroke="#2563eb" stroke-width="3" stroke-linecap="round"/>
+    <text x="72" y="163" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#ffffff">Pediatrics</text>
+  </g>
+</svg>

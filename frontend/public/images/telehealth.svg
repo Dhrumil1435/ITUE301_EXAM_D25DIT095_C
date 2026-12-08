@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 320" fill="none">
+  <defs>
+    <linearGradient id="teleBg" x1="0" y1="0" x2="560" y2="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#eff6ff"/>
+      <stop offset="100%" stop-color="#ecfeff"/>
+    </linearGradient>
+    <linearGradient id="teleAccent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#0f4c81"/>
+    </linearGradient>
+    <filter id="teleShadow" x="-10%" y="-10%" width="125%" height="130%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#0f172a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="560" height="320" rx="20" fill="url(#teleBg)"/>
+  <circle cx="490" cy="60" r="70" fill="#ddd6fe" fill-opacity="0.45"/>
+
+  <!-- Laptop Frame -->
+  <g filter="url(#teleShadow)">
+    <rect x="64" y="34" width="432" height="236" rx="16" fill="#0f172a"/>
+    <rect x="78" y="48" width="404" height="200" rx="10" fill="#ffffff"/>
+    <rect x="44" y="270" width="472" height="16" rx="8" fill="#cbd5e1"/>
+    <rect x="236" y="270" width="88" height="5" rx="2.5" fill="#94a3b8"/>
+  </g>
+
+  <!-- Video call inside laptop -->
+  <rect x="92" y="62" width="268" height="172" rx="12" fill="#f1f5f9"/>
+  <circle cx="226" cy="126" r="32" fill="#fed7aa"/>
+  <path d="M196 122C196 104 210 92 226 92C242 92 256 104 256 122C248 113 238 109 226 109C214 109 204 113 196 122Z" fill="#334155"/>
+  <path d="M174 226C174 186 196 164 226 164C256 164 278 186 278 226H174Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M204 174C200 194 208 210 226 210C244 210 252 194 248 174" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Video call controls -->
+  <rect x="164" y="198" width="124" height="26" rx="13" fill="#0f172a" fill-opacity="0.82"/>
+  <circle cx="192" cy="211" r="7" fill="#22c55e"/>
+  <circle cx="226" cy="211" r="7" fill="#38bdf8"/>
+  <circle cx="260" cy="211" r="7" fill="#ef4444"/>
+
+  <!-- Side Telehealth Summary -->
+  <rect x="374" y="62" width="94" height="80" rx="10" fill="url(#teleAccent)"/>
+  <circle cx="421" cy="96" r="16" fill="#fde68a"/>
+  <path d="M398 134C398 120 408 112 421 112C434 112 444 120 444 134H398Z" fill="#e0f2fe"/>
+
+  <rect x="374" y="154" width="94" height="80" rx="10" fill="#f8fafc" stroke="#e2e8f0"/>
+  <rect x="384" y="166" width="74" height="20" rx="10" fill="#dcfce7"/>
+  <text x="394" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#15803d">20% SAVED</text>
+  <text x="386" y="204" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0f172a">HD Video</text>
+  <text x="386" y="220" font-family="Segoe UI, Arial, sans-serif" font-size="9.5" fill="#64748b">Encrypted Visit</text>
+</svg>

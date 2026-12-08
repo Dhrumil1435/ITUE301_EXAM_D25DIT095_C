@@ -9,6 +9,49 @@ export const ALLOWED_TIME_SLOTS = [
   '12:30',
 ];
 
+export const DOCTOR_PROFILES = {
+  'Dr. Aarav Mehta': {
+    initials: 'AM',
+    qualification: 'MD, DM (Cardiology)',
+    experience: '14 yrs exp',
+    rating: '4.9',
+    reviews: 218,
+    room: 'Suite 204 · Wing A',
+    accent: '#0f4c81',
+    bio: 'Preventive cardiology, ECG diagnostics, and hypertension care.',
+  },
+  'Dr. Priya Sharma': {
+    initials: 'PS',
+    qualification: 'MBBS, MD (Dermatology)',
+    experience: '10 yrs exp',
+    rating: '4.8',
+    reviews: 174,
+    room: 'Suite 108 · Wing B',
+    accent: '#0d9488',
+    bio: 'Clinical dermatology, skin allergy panels, and teledermatology.',
+  },
+  'Dr. Rohan Patel': {
+    initials: 'RP',
+    qualification: 'MBBS, MD (Pediatrics)',
+    experience: '11 yrs exp',
+    rating: '4.9',
+    reviews: 260,
+    room: 'Suite 102 · Wing A',
+    accent: '#2563eb',
+    bio: 'Child wellness, immunization schedules, and pediatric nutrition.',
+  },
+  'Dr. Neha Desai': {
+    initials: 'ND',
+    qualification: 'MS (Orthopedics)',
+    experience: '12 yrs exp',
+    rating: '4.7',
+    reviews: 142,
+    room: 'Suite 301 · Wing C',
+    accent: '#7c3aed',
+    bio: 'Sports injury recovery, joint mobility, and spine rehabilitation.',
+  },
+};
+
 export const SAMPLE_DOCTORS = [
   {
     _id: 'doc-1',
@@ -40,58 +83,67 @@ export const SAMPLE_DOCTORS = [
   },
 ];
 
-export const SAMPLE_APPOINTMENTS = [
+export const CLINIC_HIGHLIGHTS = [
   {
-    _id: 'apt-1',
-    appointmentNo: 'MS2026120801',
-    doctorName: 'Dr. Priya Sharma',
-    date: '2026-12-10T00:00:00.000Z',
-    timeSlot: '09:30',
-    visitType: 'video',
-    status: 'booked',
-    fee: 400,
+    title: 'Zero Double-Booking',
+    detail: 'Real-time slot clash protection across every doctor & time window.',
   },
   {
-    _id: 'apt-2',
-    appointmentNo: 'MS2026120802',
-    doctorName: 'Dr. Aarav Mehta',
-    date: '2026-12-09T00:00:00.000Z',
-    timeSlot: '10:30',
-    visitType: 'in-person',
-    status: 'checked-in',
-    fee: 800,
+    title: 'Instant Video Discount',
+    detail: 'Automatic 20% fee savings on online video consultations.',
   },
   {
-    _id: 'apt-3',
-    appointmentNo: 'MS2026120803',
-    doctorName: 'Dr. Rohan Patel',
-    date: '2026-12-08T00:00:00.000Z',
-    timeSlot: '11:00',
-    visitType: 'video',
-    status: 'in-consultation',
-    fee: 480,
-  },
-  {
-    _id: 'apt-4',
-    appointmentNo: 'MS2026120804',
-    doctorName: 'Dr. Priya Sharma',
-    date: '2026-12-05T00:00:00.000Z',
-    timeSlot: '12:00',
-    visitType: 'in-person',
-    status: 'completed',
-    fee: 500,
-  },
-  {
-    _id: 'apt-5',
-    appointmentNo: 'MS2026120805',
-    doctorName: 'Dr. Aarav Mehta',
-    date: '2026-12-04T00:00:00.000Z',
-    timeSlot: '09:00',
-    visitType: 'in-person',
-    status: 'cancelled',
-    fee: 800,
+    title: 'Live Visit Tracking',
+    detail: 'Follow every stage from booked to checked-in and completed.',
   },
 ];
+
+export const DOCTOR_PANEL_DEMO_QUEUE = [
+  {
+    appointmentNo: 'MS2026120811',
+    patientName: 'Ananya Verma',
+    timeSlot: '09:30',
+    visitType: 'video',
+    status: 'checked-in',
+    complaint: 'Follow-up blood pressure review',
+  },
+  {
+    appointmentNo: 'MS2026120812',
+    patientName: 'Kabir Joshi',
+    timeSlot: '10:00',
+    visitType: 'in-person',
+    status: 'booked',
+    complaint: 'Annual cardiac wellness check',
+  },
+  {
+    appointmentNo: 'MS2026120813',
+    patientName: 'Meera Nair',
+    timeSlot: '10:30',
+    visitType: 'video',
+    status: 'in-consultation',
+    complaint: 'Medication dosage consultation',
+  },
+];
+
+export function getDoctorProfile(name, specialization) {
+  if (DOCTOR_PROFILES[name]) return DOCTOR_PROFILES[name];
+  const initials = (name || 'DR')
+    .replace(/^Dr\.\s*/i, '')
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((p) => p[0]?.toUpperCase() || '')
+    .join('');
+  return {
+    initials: initials || 'DR',
+    qualification: `Specialist (${specialization || 'General'})`,
+    experience: '8+ yrs exp',
+    rating: '4.8',
+    reviews: 95,
+    room: 'Main OPD Wing',
+    accent: '#0f4c81',
+    bio: `Dedicated ${specialization || 'clinical'} specialist at MediSlot Clinic.`,
+  };
+}
 
 export function calculatePayableFee(consultationFee, visitType) {
   if (!consultationFee) return 0;
